@@ -1,9 +1,9 @@
 ---
-title: "The 2026 Production AI Stack Stopped Growing Taller. Here's the AWS Map."
-published: false
-description: "Observability and governance stopped being layers and became vertical rails. Here's every node of the 2026 AI stack mapped to the AWS service that covers it."
+title: "The 2026 Production AI Stack Traded Height for Rails, Mapped to AWS"
+published: true
+description: "Observability and governance stopped being layers and became vertical rails. Every node of the 2026 AI stack, mapped to the AWS service that covers it."
 tags: aws, ai, architecture, cloud
-cover_image: ""
+cover_image: "https://raw.githubusercontent.com/rivadaviam/aws-articles/main/articles/assets/production-ai-stack-aws-2026/00-cover.png"
 canonical_url: ""
 ---
 
@@ -29,7 +29,7 @@ Vector databases got absorbed into Postgres. The specialized vector-DB layer, th
 
 Frameworks consolidated, and some died. AutoGen is gone, discontinued. LangChain and LlamaIndex are both under real pressure. I'll come back to what that means for what you should adopt, because "the framework is under pressure" is not the same as "rip it out tomorrow."
 
-AI gateways had their first real security moment. In April 2026, an AI gateway vulnerability landed on the CISA Known Exploited Vulnerabilities catalog. That's the line where a category stops being a convenience and becomes a security requirement. More on this below, including one thing I couldn't fully pin down.
+AI gateways had their first real security moment. In May 2026, an AI gateway vulnerability landed on the CISA Known Exploited Vulnerabilities catalog. That's the line where a category stops being a convenience and becomes a security requirement. More on this below, including which product it was.
 
 And the big one. Observability and governance stopped being layers. They became rails. @codewithbrij put it as a rule: not on day 100, on day 1.
 
@@ -39,12 +39,14 @@ And the big one. Observability and governance stopped being layers. They became 
 
 Start with the core of it: the classic horizontal layers of the stack, each with the AWS service I'd reach for.
 
-[GRAPHIC: architecture diagram | The 2026 production AI stack as horizontal layers (Model, Orchestration, MCP, Memory, RAG, Gateway, Prompt Mgmt, Eval, Guardrails) with two vertical rails — Observability and Governance — running through all of them, each node labeled with its AWS service | The stack stopped growing taller; the rails now run top to bottom.]
+![The 2026 production AI stack as nine horizontal layers, each mapped to an AWS service, with Observability and Governance running as vertical rails through all of them](https://raw.githubusercontent.com/rivadaviam/aws-articles/main/articles/assets/production-ai-stack-aws-2026/01-stack-rails-diagram.png)
+
+*The stack stopped growing taller. The rails now run top to bottom.*
 
 | Layer / Component | AWS service | What it actually does here |
 |---|---|---|
 | **Model / Inference** | Amazon Bedrock | ~100 models behind one endpoint: Claude, Nova, plus OpenAI, Google, Mistral, Qwen and more |
-| **Orchestration** | Step Functions / Bedrock Agents | Step Functions for deterministic flows; Bedrock Agents when the flow is genuinely agentic |
+| **Orchestration** | Step Functions / AgentCore harness | Step Functions for deterministic flows; the AgentCore harness (GA June 2026) when the flow is genuinely agentic |
 | **MCP / Integrations** | AWS MCP Servers (GA May 2026) | The standard replacement for custom per-tool adapters |
 | **Memory / Vector store** | Aurora (`pgvector`) / OpenSearch Serverless | Aurora `pgvector` absorbs the specialized vector-DB use case |
 | **Knowledge / RAG** | Bedrock Knowledge Bases | Managed RAG with an agentic retriever; Kendra as the alternative |
@@ -59,7 +61,9 @@ Bedrock at the model layer is the pick that ages best. The whole point of the 20
 
 The memory layer is where the map earns its "stopped growing taller" thesis most clearly. Two years ago you'd stand up a dedicated vector database. Now the honest answer for most teams is Aurora with `pgvector`. The specialized layer didn't get better. It got absorbed. OpenSearch Serverless is still the right call when your vector workload is large or latency-sensitive enough to justify a purpose-built engine, but that's now the exception, not the default.
 
-Orchestration is the one place I'd push back on treating the map as gospel. "Orchestration" is one node on the diagram and two very different jobs in practice. If your flow is deterministic, a fixed sequence of steps with branching you can draw, that's Step Functions, and reaching for an agent there just adds cost and nondeterminism. If the flow genuinely needs the model to decide what happens next, that's Bedrock Agents. Same box on the map. Opposite tools.
+Orchestration is the one place I'd push back on treating the map as gospel. "Orchestration" is one node on the diagram and two very different jobs in practice. If your flow is deterministic, a fixed sequence of steps with branching you can draw, that's Step Functions, and reaching for an agent there just adds cost and nondeterminism. If the flow genuinely needs the model to decide what happens next, that's the AgentCore harness. Same box on the map. Opposite tools.
+
+One naming note worth flagging: what used to be the obvious pick here, Bedrock Agents, is now Bedrock Agents Classic, and it closes to new customers on July 30, 2026. If you're starting something new, AgentCore is where AWS is pointing migrations, not a side option.
 
 ---
 
@@ -79,17 +83,15 @@ None of this is exciting. That's the point. Governance is boring until an audito
 
 ---
 
-## The security moment, and the one thing I couldn't verify
+## The security moment
 
-The April 2026 CISA KEV listing is worth sitting with, because it's the moment the AI gateway stopped being optional.
+The May 2026 CISA KEV listing is worth sitting with, because it's the moment the AI gateway stopped being optional.
 
 KEV means "Known Exploited Vulnerabilities." It's not a theoretical CVE list. It's the list of things that are being exploited in the wild, right now, which is why US federal agencies are required to patch KEV entries on a deadline. When a category shows up there, the conversation changes. The AI gateway went from a nice throttling convenience to a security control you're expected to have.
 
 On AWS, the gateway rail is API Gateway for the plumbing, auth, rate limiting, throttling, with AWS WAF in front for the LLM-specific attack surface, including prompt-injection patterns. At the enterprise end, Bedrock Guardrails plus AgentCore Policy give you the content filtering and the agent-to-tool control that a raw gateway doesn't.
 
-Now the part I can't clean up. I could not pin down exactly which AI gateway product landed on the KEV catalog in April 2026, or whether the listing was a specific product or a broader category entry. That distinction changes how you'd respond, so I'm marking it as an open question instead of papering over it.
-
-<!-- VERIFY: Identify the specific AI gateway CVE/product listed on the CISA KEV catalog in April 2026. Confirm whether it was a single product or a category. Source: @codewithbrij May 2026 post referenced this but did not name the CVE. Cross-check against https://www.cisa.gov/known-exploited-vulnerabilities-catalog before publishing. -->
+Now the part the map didn't name. The listing is BerriAI's LiteLLM, an open-source AI gateway used to call 100+ LLM providers through one interface. CISA added it to the KEV catalog on May 8, 2026 as CVE-2026-42208 (CVSS 9.3): a SQL injection in the proxy's API key verification, where a crafted Authorization header let an unauthenticated caller read and modify database data. One correction to make here myself: this landed in May, not April as I'd first had it, and I'd rather fix my own date than let it stand.
 
 ---
 
@@ -99,7 +101,7 @@ The other useful thing a stack map does is tell you where not to spend your time
 
 | Framework | Status, May 2026 | Where I'd go on AWS instead |
 |---|---|---|
-| AutoGen | Discontinued | Bedrock Agents multi-agent |
+| AutoGen | Discontinued | AgentCore harness (multi-agent) |
 | LangChain | Under pressure | Step Functions + native Bedrock |
 | LlamaIndex | Under pressure | Bedrock Knowledge Bases |
 | Custom vector DB | Absorbed by Postgres | Aurora `pgvector` |
@@ -112,9 +114,7 @@ The other useful thing a stack map does is tell you where not to spend your time
 
 The whole value here is curation you can trust, so this is where I'd want a test before betting a production decision on my own mapping.
 
-I'd confirm the AgentCore Evaluations and AgentCore Policy GA claims against the AWS console, not just the launch posts, because "GA" and "GA in your region with the quota you need" are different facts, and I've been burned by that gap before. I'd verify the CISA KEV specifics, as flagged above. And I'd treat the framework-consolidation calls as a snapshot with a six-month shelf life. This map gets redrawn in November. Some of what looks settled in May won't be.
-
-<!-- VERIFY: Confirm AgentCore Evaluations (GA Mar 2026, 13 evaluators + Ground Truth) and AgentCore Policy region availability in the AWS console before presenting as production-ready. Launch-post GA ≠ regional availability. -->
+"GA" and "GA in your region" are different facts, and I've been burned by that gap before, so this is the actual footprint. AgentCore Evaluations runs in nine Regions: N. Virginia, Ohio, Oregon, Mumbai, Singapore, Sydney, Tokyo, Frankfurt, Ireland. Policy in AgentCore covers thirteen, adding Seoul, London, Paris, and Stockholm to that list. If your account runs somewhere else, check the region table before you design around either one. I'd also treat the framework-consolidation calls as a snapshot with a six-month shelf life. This map gets redrawn in November. Some of what looks settled in May won't be.
 
 That's the map. Nine horizontal layers, each with an AWS service that covers it, and two vertical rails, observability and governance, that the best teams wire in on day 1 and everyone else adds on day 100 after something breaks. The stack stopped growing taller because the hard problem moved. It's no longer "what layer do we add." It's "does the whole thing tell us the truth when it fails."
 
