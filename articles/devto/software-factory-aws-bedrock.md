@@ -3,7 +3,7 @@ title: "The Software Factory Blueprint Is Real. The AWS Translation Is Missing."
 published: true
 description: "freeCodeCamp's 5-layer, 7-agent Software Factory is production-grade architecture. Nobody wrote the AWS version with service names, ARNs, and the 3 decisions that break it."
 tags: aws, ai, aiagents, architecture
-cover_image: "https://raw.githubusercontent.com/rivadaviam/aws-articles/main/articles/assets/software-factory-aws-bedrock/00-cover.png"
+cover_image: "https://raw.githubusercontent.com/rivadaviam/aws-articles/main/articles/assets/software-factory-aws-bedrock/00-cover.png?v=2"
 canonical_url: ""
 ---
 
@@ -21,7 +21,7 @@ One thing up front. I'm not critiquing Ullah's model. I'm extending it. The blue
 
 Start with the layer map, because everything else hangs off it. Each abstract layer becomes something concrete once you actually deploy it on AWS.
 
-![The Software Factory, mapped to AWS: Context to S3+DynamoDB, Knowledge to Bedrock Knowledge Bases, Agent to AgentCore Runtime, Workflow to AgentCore harness + Step Functions, Delivery to API Gateway + Lambda + EventBridge](https://raw.githubusercontent.com/rivadaviam/aws-articles/main/articles/assets/software-factory-aws-bedrock/01-five-layers-diagram.png)
+![The Software Factory, mapped to AWS: Context to S3+DynamoDB, Knowledge to Bedrock Knowledge Bases, Agent to AgentCore Runtime, Workflow to AgentCore harness + Step Functions, Delivery to API Gateway + Lambda + EventBridge](https://raw.githubusercontent.com/rivadaviam/aws-articles/main/articles/assets/software-factory-aws-bedrock/01-five-layers-diagram.png?v=2)
 
 *Every layer has a home on AWS. This is which service lives where.*
 
