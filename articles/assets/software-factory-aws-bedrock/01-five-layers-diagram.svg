@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <rect width="1200" height="675" fill="#1E2A38"/>
+
+  <!-- title -->
+  <text x="60" y="46" fill="#F5F7FA" font-size="30" font-weight="700">The Software Factory, mapped to AWS</text>
+  <text x="60" y="74" fill="#8FA3B8" font-size="20">Five layers, top to bottom. One AWS service home for each.</text>
+
+  <!-- Row template: layer box (x=60,w=300) + service box (x=400,w=740), row height 60, gap 20 -->
+
+  <!-- Row 1: Context -->
+  <rect x="60" y="118" width="300" height="60" fill="#2A3B4F"/>
+  <text x="82" y="155" fill="#FF9900" font-size="24" font-weight="700">Context</text>
+  <rect x="400" y="118" width="740" height="60" fill="#2A3B4F"/>
+  <text x="422" y="155" fill="#F5F7FA" font-size="22">S3 (static context) + DynamoDB (session state)</text>
+
+  <polygon points="595,186 610,186 602,204" fill="#8FA3B8"/>
+
+  <!-- Row 2: Knowledge -->
+  <rect x="60" y="212" width="300" height="60" fill="#2A3B4F"/>
+  <text x="82" y="249" fill="#FF9900" font-size="24" font-weight="700">Knowledge</text>
+  <rect x="400" y="212" width="740" height="60" fill="#2A3B4F"/>
+  <text x="422" y="249" fill="#F5F7FA" font-size="22">Bedrock Knowledge Bases (Smart Parsing + Retriever)</text>
+
+  <polygon points="595,280 610,280 602,298" fill="#8FA3B8"/>
+
+  <!-- Row 3: Agent -->
+  <rect x="60" y="306" width="300" height="60" fill="#2A3B4F"/>
+  <text x="82" y="343" fill="#FF9900" font-size="24" font-weight="700">Agent</text>
+  <rect x="400" y="306" width="740" height="60" fill="#2A3B4F" stroke="#FF9900" stroke-width="3"/>
+  <text x="422" y="343" fill="#F5F7FA" font-size="22">AgentCore Runtime, 7 specialists, Tool Use via MCP</text>
+
+  <polygon points="595,374 610,374 602,392" fill="#8FA3B8"/>
+
+  <!-- Row 4: Workflow -->
+  <rect x="60" y="400" width="300" height="60" fill="#2A3B4F"/>
+  <text x="82" y="437" fill="#FF9900" font-size="24" font-weight="700">Workflow</text>
+  <rect x="400" y="400" width="740" height="60" fill="#2A3B4F" stroke="#FF9900" stroke-width="3"/>
+  <text x="422" y="437" fill="#F5F7FA" font-size="22">AgentCore harness + Step Functions</text>
+
+  <polygon points="595,468 610,468 602,486" fill="#8FA3B8"/>
+
+  <!-- Row 5: Delivery -->
+  <rect x="60" y="494" width="300" height="60" fill="#2A3B4F"/>
+  <text x="82" y="531" fill="#FF9900" font-size="24" font-weight="700">Delivery</text>
+  <rect x="400" y="494" width="740" height="60" fill="#2A3B4F"/>
+  <text x="422" y="531" fill="#F5F7FA" font-size="22">API Gateway + Lambda + EventBridge</text>
+
+  <!-- source + footer -->
+  <text x="60" y="600" fill="#8FA3B8" font-size="20">Source: 5-layer model by Qudrat Ullah (freeCodeCamp, 2026), AWS services mapped by the author</text>
+  <text x="60" y="646" fill="#8FA3B8" font-size="22">Build. Document. Share. Repeat.</text>
+  <text x="1140" y="646" fill="#8FA3B8" font-size="22" text-anchor="end">Build-to-Learn</text>
+</svg>

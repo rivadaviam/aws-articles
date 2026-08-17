@@ -1,21 +1,19 @@
 ---
 title: "The Software Factory Blueprint Is Real. The AWS Translation Is Missing."
-published: false
+published: true
 description: "freeCodeCamp's 5-layer, 7-agent Software Factory is production-grade architecture. Nobody wrote the AWS version with service names, ARNs, and the 3 decisions that break it."
 tags: aws, ai, aiagents, architecture
-cover_image: ""
+cover_image: "https://raw.githubusercontent.com/rivadaviam/aws-articles/main/articles/assets/software-factory-aws-bedrock/00-cover.png"
 canonical_url: ""
 ---
 
-There's a diagram going around. A London Tech Lead published it through freeCodeCamp under the name "Software Factory Architecture with AI Agents," and it's good. Five layers, stacked clean: Context, Knowledge, Agent, Workflow, Delivery. Seven specialized agents. Three points where a human has to approve before the machine keeps going.
+There's a diagram going around. Qudrat Ullah, a London-based tech lead, published it through freeCodeCamp under the title "How to Build a Software Factory with Claude Code: From Vibe Coding to Agentic Development," and it's good. Five layers, stacked clean: Context, Knowledge, Agent, Workflow, Delivery. Seven specialized agents. Three points where a human has to approve before the machine keeps going.
 
 I read it twice. The abstraction holds up. This is not tutorial fluff, it's how a real multi-agent system should be organized. But then I hit the wall every architect hits with a good diagram: it tells you *what* to build and says nothing about *what to build it with*.
 
 Which Knowledge Base implements the Knowledge layer? What routes tasks between seven agents? How do you pause a workflow indefinitely while a human clicks approve, without paying for a Lambda that spins in a loop? The diagram is silent. That silence is the whole reason this article exists.
 
-One thing up front. I'm not critiquing the freeCodeCamp model. I'm extending it. The blueprint is sound. What's missing is the AWS layer underneath it, with real service names and the three design decisions I've watched teams get wrong. Let's build the translation.
-
-<!-- VERIFY: freeCodeCamp article title "Software Factory Architecture with AI Agents" and author framing "London Tech Lead, 2026". Confirm exact title and URL before publish; seed lists it as captured reference. -->
+One thing up front. I'm not critiquing Ullah's model. I'm extending it. The blueprint is sound, and it's built for Claude Code shipping a feature end to end — it doesn't touch AWS anywhere. What's missing, if you're running this on AWS instead, is the service layer underneath it and the three design decisions I've watched teams get wrong. Let's build the translation.
 
 ---
 
@@ -23,15 +21,17 @@ One thing up front. I'm not critiquing the freeCodeCamp model. I'm extending it.
 
 Start with the layer map, because everything else hangs off it. Each abstract layer becomes something concrete once you actually deploy it on AWS.
 
-[GRAPHIC: architecture diagram | The 5 layers (Context, Knowledge, Agent, Workflow, Delivery) each labeled with its AWS service(s), arrows showing data flow top to bottom | "Every layer has a home on AWS. This is which service lives where."]
+![The Software Factory, mapped to AWS: Context to S3+DynamoDB, Knowledge to Bedrock Knowledge Bases, Agent to AgentCore Runtime, Workflow to AgentCore harness + Step Functions, Delivery to API Gateway + Lambda + EventBridge](https://raw.githubusercontent.com/rivadaviam/aws-articles/main/articles/assets/software-factory-aws-bedrock/01-five-layers-diagram.png)
+
+*Every layer has a home on AWS. This is which service lives where.*
 
 The **Context layer** holds project information, history, and current state. That splits into two AWS homes, not one. Static, durable context (specs, prior decisions, the stuff that doesn't change mid-run) lives in S3. Session state, the working memory each agent reads and writes during a task, belongs in DynamoDB. Keep those separate. I'll come back to why, because collapsing them is one of the three mistakes.
 
 The **Knowledge layer** is domain knowledge: documentation, patterns, the things your agents need to reason well. This is Bedrock Knowledge Bases, with Smart Parsing to chunk your documents sensibly and the Agentic Retriever to fetch across them. One fork in the road here. If your knowledge is document-shaped and internal, a Knowledge Base backed by S3 is the straight path. If it's tabular, with structured records you need to query semantically, you're better off with Aurora PostgreSQL and the `pgvector` extension. Pick based on the shape of your data, not the marketing page.
 
-The **Agent layer** is the seven specialists. Each one becomes a Bedrock Agent running on Claude, and each carries its own tools as Lambda functions exposed through Tool Use. For production runtime you wrap them in the Bedrock AgentCore harness, which handles the session, memory, and identity plumbing you'd otherwise write yourself. One agent, one Bedrock Agent, one set of Lambda tools. Clean mapping.
+The **Agent layer** is the seven specialists. Each one becomes an AgentCore agent running on Claude, and each carries its own tools as Lambda functions exposed through Tool Use via the AWS MCP Server. The AgentCore harness, GA since June 2026, handles the session, memory, and identity plumbing you'd otherwise write yourself, and holds the orchestrator and its specialists together in production. One agent, one AgentCore agent, one set of Lambda tools. Clean mapping. (If you were about to reach for Bedrock Agents here, don't — that service is now [Bedrock Agents Classic](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html) and closed to new customers on July 30, 2026; AWS points new builds at AgentCore.)
 
-The **Workflow layer** is the orchestrator, the thing that decides which agent runs next. This is the layer people get most wrong, so it gets its own section below. Short version: it's a hybrid of Bedrock Agents multi-agent collaboration for the reasoning-heavy routing and Step Functions for the parts that must be deterministic.
+The **Workflow layer** is the orchestrator, the thing that decides which agent runs next. This is the layer people get most wrong, so it gets its own section below. Short version: it's a hybrid of the AgentCore harness for the reasoning-heavy routing and Step Functions for the parts that must be deterministic.
 
 The **Delivery layer** pushes output to the user or the next system. API Gateway plus Lambda for synchronous responses, EventBridge for anything asynchronous. If a downstream system reacts to "architecture approved" or "tests passed" as an event, that's EventBridge. If a caller is waiting on a response, that's API Gateway.
 
@@ -41,45 +41,42 @@ The same map reads better as a table when you're implementing, so here it is as 
 |---|---|---|---|
 | Context | Project info, history, current state | S3 (static context) + DynamoDB (session state) | Split them. S3 for durable, DynamoDB for per-agent working memory |
 | Knowledge | Domain knowledge, docs, patterns | Bedrock Knowledge Bases (Smart Parsing + Agentic Retriever) | Documents → KB on S3. Tabular data → Aurora `pgvector` |
-| Agent | 7 specialists with their own tools | Bedrock Agents (Tool Use) + AgentCore runtime | One agent = one Bedrock Agent + its own Lambda tools |
-| Workflow | Orchestrator routing between agents | Bedrock multi-agent + Step Functions | Bedrock for agentic routing, Step Functions for deterministic gates |
+| Agent | 7 specialists with their own tools | AgentCore Runtime (Tool Use via MCP) | One agent = one AgentCore agent + its own Lambda tools |
+| Workflow | Orchestrator routing between agents | AgentCore harness + Step Functions | AgentCore for agentic routing, Step Functions for deterministic gates |
 | Delivery | Output to user or external system | API Gateway + Lambda + EventBridge | EventBridge async, API Gateway sync |
 
 ---
 
-## The seven agents, as Bedrock Agents
+## The seven agents, as AgentCore agents
 
-The blueprint names seven specialists. Each maps to a Bedrock Agent on Claude, distinguished by the tools you hand it. The tools are the interesting part, because that's where the agent touches real AWS services and real external systems through MCP.
+The blueprint names seven specialists. Each maps to an AgentCore agent on Claude, distinguished by the tools you hand it. The tools are the interesting part, because that's where the agent touches real AWS services and real external systems through MCP.
 
 | Specialist | AWS form | Tools it holds |
 |---|---|---|
-| Requirements Analyst | Bedrock Agent (Claude) | Bedrock KB with specs, JIRA via MCP |
-| Architect | Bedrock Agent (Claude) | AWS Diagrams via MCP, Well-Architected Tool API |
-| Backend Developer | Bedrock Agent (Claude) | CodeBuild, Lambda, CodeCommit via MCP |
-| Frontend Developer | Bedrock Agent (Claude) | CloudFront, Amplify via MCP |
-| QA Tester | Bedrock Agent (Claude) | CodeBuild CI, test runners on Lambda |
-| Security Reviewer | Bedrock Agent (Claude) | Inspector, GuardDuty, Security Hub via MCP |
-| Orchestrator | Bedrock Agents multi-agent | The other six as sub-agents |
+| codebase-researcher | AgentCore agent (Claude) | Bedrock KB (Agentic Retriever) over your S3-indexed codebase and docs |
+| story-writer | AgentCore agent (Claude) | Bedrock KB for product context, writes the story to S3 |
+| spec-writer | AgentCore agent (Claude) | AWS Diagrams via MCP, Well-Architected Tool API |
+| backend-builder | AgentCore agent (Claude) | CodeBuild, Lambda, CodeCommit via MCP |
+| frontend-builder | AgentCore agent (Claude) | CloudFront, Amplify via MCP |
+| test-verifier | AgentCore agent (Claude) | CodeBuild CI, test runners on Lambda |
+| implementation-validator | AgentCore agent (Claude) | CodeGuru Reviewer, Inspector via MCP |
+| feature-orchestrator | AgentCore harness | The other seven as sub-agents |
 
-<!-- VERIFY: The seven agent names and their exact roster come from the freeCodeCamp article. Seed flags this as tentative ("verificar los 7 nombres exactos en el artículo original"). Confirm the real seven before publish; the AWS tool mappings are my own and are safe. -->
-
-The MCP threading matters more than it looks. The AWS MCP Server reached GA, which means these agents don't hit JIRA or CodeCommit through brittle custom glue. They call standardized MCP tools with IAM governing every call. When your Backend Developer agent commits to CodeCommit, that action is an IAM-scoped, CloudTrail-logged operation, not a rogue script with a stored token. That's the difference between a demo and something you'd let near production.
-
-<!-- VERIFY: AWS MCP Server general availability. Seed cites the AWS blog "Introducing AWS MCP servers for code assistants." Confirm GA status wording before publish. -->
+The MCP threading matters more than it looks. The AWS MCP Server reached GA in May 2026, which means these agents don't hit CodeCommit or your knowledge base through brittle custom glue. They call standardized MCP tools with IAM governing every call. When your backend-builder agent commits to CodeCommit, that action is an IAM-scoped, CloudTrail-logged operation, not a rogue script with a stored token. That's the difference between a demo and something you'd let near production.
 
 ---
 
 ## Decision one: don't route everything through one brain
 
-This is the mistake I see most, and it's seductive because it feels elegant. Bedrock supports multi-agent collaboration, so the temptation is to make the Orchestrator a single Bedrock super-agent that reasons about every hop. Requirements done? Let the model decide to call the Architect. Architecture done? Let the model decide to call the Backend Developer. All routing, all LLM.
+This is the mistake I see most, and it's seductive because it feels elegant. The AgentCore harness holds an orchestrator and its specialists together, so the temptation is to make feature-orchestrator a single super-agent that reasons about every hop. Story done? Let the model decide to call spec-writer. Spec done? Let the model decide to call backend-builder. All routing, all LLM.
 
 It works in the demo. Then it drifts.
 
-The problem is that some transitions in a Software Factory are not judgment calls. "After the Architect finishes, a human must approve before code starts" is not something you want a language model deciding to skip because the context window got crowded. That's a rule. Rules belong in deterministic control flow, which is Step Functions, not in a probabilistic router.
+The problem is that some transitions in a Software Factory are not judgment calls. "After spec-writer finishes, a human must approve before code starts" is not something you want a language model deciding to skip because the context window got crowded. That's a rule. Rules belong in deterministic control flow, which is Step Functions, not in a probabilistic router.
 
-The correct shape is a hybrid. Use Bedrock multi-agent collaboration where the routing genuinely needs reasoning, like deciding whether a task needs the Backend or Frontend specialist. Use Step Functions for the deterministic spine: the fixed sequence, the retries, the approval gates. Bedrock does the thinking. Step Functions enforces the law.
+The correct shape is a hybrid. Use the AgentCore harness where the routing genuinely needs reasoning, like deciding whether a task needs backend-builder or frontend-builder. Use Step Functions for the deterministic spine: the fixed sequence, the retries, the approval gates. AgentCore does the thinking. Step Functions enforces the law.
 
-The catch, and I won't pretend otherwise, is that the hybrid costs you design time upfront. You have to decide which transitions are reasoning and which are rules before you write a line. The all-Bedrock version is faster to stand up and slower to trust. Pay the design cost early or pay the debugging cost forever.
+The catch, and I won't pretend otherwise, is that the hybrid costs you design time upfront. You have to decide which transitions are reasoning and which are rules before you write a line. The all-AgentCore version is faster to stand up and slower to trust. Pay the design cost early or pay the debugging cost forever.
 
 ---
 
@@ -101,9 +98,9 @@ The three human approval gates are the heart of a Software Factory. They're the 
 
 The three gates sit at natural risk boundaries:
 
-- **Gate 1**, after the Architect: a human approves the design before any code gets written.
-- **Gate 2**, after QA: a human approves test results before deploy.
-- **Gate 3**, after the Security Reviewer: a human signs off before production.
+- **Gate 1**, after story-writer: a human approves the user story before spec-writer turns it into a technical brief.
+- **Gate 2**, after spec-writer: a human approves the brief before backend-builder and frontend-builder start writing code.
+- **Gate 3**, after implementation-validator: a human does the final review before the pull request opens.
 
 The wrong way to build a gate is to poll. You write a Lambda that wakes up, checks "did the human approve yet," goes back to sleep, wakes up again. It works. It also burns invocations, adds latency you can't predict, and turns a simple pause into a scheduling problem you now own.
 
@@ -130,14 +127,14 @@ Wire all three gates the same way, each as a `.waitForTaskToken` step in the Ste
 
 The freeCodeCamp model earned its reputation. Five layers, seven agents, three gates: that's a genuinely useful way to think about a multi-agent build, and I'd point anyone starting from scratch at that diagram first.
 
-What it doesn't give you is the part where the abstraction meets a bill and an IAM policy. The Knowledge layer is a Bedrock Knowledge Base or an Aurora `pgvector` table, and the choice depends on your data shape. The Workflow layer is a hybrid of Bedrock reasoning and Step Functions determinism, and getting the split wrong costs you trust. The gates are a task-token pause, not a polling loop, and that one choice is the line between a workflow that scales and one that leaks money.
+What it doesn't give you is the part where the abstraction meets a bill and an IAM policy. The Knowledge layer is a Bedrock Knowledge Base or an Aurora `pgvector` table, and the choice depends on your data shape. The Workflow layer is a hybrid of AgentCore reasoning and Step Functions determinism, and getting the split wrong costs you trust. The gates are a task-token pause, not a polling loop, and that one choice is the line between a workflow that scales and one that leaks money.
 
 I still have open questions I couldn't close from the diagram alone, and I'll be honest about them rather than paper over them. At what exact point does the orchestrator decide which agent to activate, LLM routing or hardcoded rules? What does this full stack actually cost per month for a small team? Has anyone published running this exact pattern in production on AWS? If you've built any piece of this, those are the answers I want.
 
-<!-- VERIFY: Open questions above are unresolved in the seed (section 7). Keeping them as honest open questions rather than inventing figures. No cost estimate fabricated per authenticity rule. -->
-
 The blueprint is thinking made visible. The AWS translation is that thinking made deployable. If you're holding the diagram and staring at the AWS console wondering how the two connect, start with the layer table, get the three decisions right, and the rest follows.
 
-If this was useful, the lowest-effort thing you can do is drop the one AWS service you'd swap in my mapping. Somewhere I picked S3 and you'd pick EFS, or I picked Step Functions and you run this on EventBridge Pipes. I want to know. If you want to go deeper, take one layer, the Knowledge layer is a good start, and build just that piece with your own data, then tell me where my mapping broke. And if you've already got Bedrock Agents in a demo and you're trying to grow it into this structured shape, that's exactly the migration I'm working through too. Let's compare notes in the comments.
+If this was useful, the lowest-effort thing you can do is drop the one AWS service you'd swap in my mapping. Somewhere I picked S3 and you'd pick EFS, or I picked Step Functions and you run this on EventBridge Pipes. I want to know. If you want to go deeper, take one layer, the Knowledge layer is a good start, and build just that piece with your own data, then tell me where my mapping broke. And if you've already got an AgentCore agent in a demo and you're trying to grow it into this structured shape, that's exactly the migration I'm working through too. Let's compare notes in the comments.
 
 Build. Document. Share. Repeat.
+
+*Sources: Qudrat Ullah, ["How to Build a Software Factory with Claude Code: From Vibe Coding to Agentic Development"](https://www.freecodecamp.org/news/how-to-build-software-factory-with-claude-code/) (freeCodeCamp, 2026); [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/); [Bedrock Agents Classic maintenance mode](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html) (closes to new customers July 30, 2026); [AWS MCP Server GA](https://aws.amazon.com/blogs/aws/the-aws-mcp-server-is-now-generally-available/) (May 2026); [AWS Step Functions — WaitForTaskToken](https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-wait-token); [Amazon Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/).*
