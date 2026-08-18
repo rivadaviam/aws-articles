@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <rect width="1200" height="675" fill="#1E2A38"/>
+
+  <!-- title (short enough to leave room for the legend on the same row) -->
+  <text x="60" y="46" fill="#F5F7FA" font-size="30" font-weight="700">The region closes most of the gap</text>
+  <text x="60" y="80" fill="#8FA3B8" font-size="20">Bedrock vs. direct API, median round-trip, same account and prompt</text>
+
+  <!-- legend, clear of the title -->
+  <rect x="760" y="26" width="22" height="22" fill="#FF9900"/>
+  <text x="790" y="43" fill="#F5F7FA" font-size="20">Bedrock</text>
+  <rect x="900" y="26" width="22" height="22" fill="#4FC3F7"/>
+  <text x="930" y="43" fill="#F5F7FA" font-size="20">Direct API</text>
+
+  <!-- baseline -->
+  <line x1="60" y1="560" x2="1140" y2="560" stroke="#3A4D63" stroke-width="2"/>
+
+  <!-- Group 1: Haiku 4.5, us-east-1 — Bedrock 1723ms / Direct 727ms -->
+  <rect x="170" y="252" width="100" height="308" fill="#FF9900"/>
+  <text x="220" y="238" fill="#F5F7FA" font-size="22" font-weight="700" text-anchor="middle">1,723 ms</text>
+  <rect x="290" y="430" width="100" height="130" fill="#4FC3F7"/>
+  <text x="340" y="416" fill="#F5F7FA" font-size="22" font-weight="700" text-anchor="middle">727 ms</text>
+  <text x="280" y="584" fill="#F5F7FA" font-size="20" font-weight="700" text-anchor="middle">Haiku 4.5</text>
+  <text x="280" y="606" fill="#8FA3B8" font-size="18" text-anchor="middle">us-east-1 (Virginia)</text>
+
+  <!-- Group 2: Haiku 4.5, sa-east-1 — Bedrock 1241ms / Direct 826ms -->
+  <rect x="490" y="338" width="100" height="222" fill="#FF9900"/>
+  <text x="540" y="324" fill="#F5F7FA" font-size="22" font-weight="700" text-anchor="middle">1,241 ms</text>
+  <rect x="610" y="412" width="100" height="148" fill="#4FC3F7"/>
+  <text x="660" y="398" fill="#F5F7FA" font-size="22" font-weight="700" text-anchor="middle">826 ms</text>
+  <text x="600" y="584" fill="#F5F7FA" font-size="20" font-weight="700" text-anchor="middle">Haiku 4.5</text>
+  <text x="600" y="606" fill="#8FA3B8" font-size="18" text-anchor="middle">sa-east-1 (São Paulo)</text>
+
+  <!-- Group 3: Sonnet 5, us-east-1 — Bedrock 2254ms / Direct 2353ms -->
+  <rect x="810" y="158" width="100" height="402" fill="#FF9900"/>
+  <text x="860" y="144" fill="#F5F7FA" font-size="22" font-weight="700" text-anchor="middle">2,254 ms</text>
+  <rect x="930" y="140" width="100" height="420" fill="#4FC3F7"/>
+  <text x="980" y="126" fill="#F5F7FA" font-size="22" font-weight="700" text-anchor="middle">2,353 ms</text>
+  <text x="920" y="584" fill="#F5F7FA" font-size="20" font-weight="700" text-anchor="middle">Sonnet 5</text>
+  <text x="920" y="606" fill="#8FA3B8" font-size="18" text-anchor="middle">us-east-1 — practically even</text>
+
+  <!-- source + footer, clear of the group labels above -->
+  <text x="60" y="634" fill="#8FA3B8" font-size="18">Source: author's benchmark, Aug 2026 — same AWS account, same prompt, median of n≥15 calls per bar</text>
+  <text x="60" y="660" fill="#8FA3B8" font-size="22">Build. Document. Share. Repeat.</text>
+  <text x="1140" y="660" fill="#8FA3B8" font-size="22" text-anchor="end">Build-to-Learn</text>
+</svg>

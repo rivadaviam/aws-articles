@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <rect width="1200" height="675" fill="#1E2A38"/>
+
+  <!-- title -->
+  <text x="60" y="46" fill="#F5F7FA" font-size="30" font-weight="700">Four controls, one routing choice</text>
+  <text x="60" y="74" fill="#8FA3B8" font-size="20">What changes when Claude Code calls go through Bedrock instead of the direct API</text>
+
+  <!-- column headers -->
+  <text x="460" y="130" fill="#8FA3B8" font-size="22" font-weight="700" text-anchor="middle">Direct API</text>
+  <text x="900" y="130" fill="#FF9900" font-size="22" font-weight="700" text-anchor="middle">Bedrock</text>
+
+  <!-- Bedrock column highlight -->
+  <rect x="688" y="102" width="424" height="440" fill="none" stroke="#FF9900" stroke-width="3"/>
+
+  <!-- Row 1: Data path -->
+  <rect x="60" y="150" width="1052" height="86" fill="#2A3B4F"/>
+  <text x="70" y="198" fill="#F5F7FA" font-size="20" font-weight="700">Data path</text>
+  <text x="460" y="198" fill="#F5F7FA" font-size="20" text-anchor="middle">Public internet egress</text>
+  <text x="900" y="198" fill="#F5F7FA" font-size="20" text-anchor="middle">In-region, VPC endpoint optional</text>
+
+  <!-- Row 2: Access model -->
+  <text x="70" y="288" fill="#F5F7FA" font-size="20" font-weight="700">Access model</text>
+  <text x="460" y="288" fill="#F5F7FA" font-size="20" text-anchor="middle">API key, shared and hard to scope</text>
+  <text x="900" y="288" fill="#F5F7FA" font-size="20" text-anchor="middle">IAM role, per team and project</text>
+
+  <!-- Row 3: Audit trail -->
+  <rect x="60" y="322" width="1052" height="86" fill="#2A3B4F"/>
+  <text x="70" y="370" fill="#F5F7FA" font-size="20" font-weight="700">Audit trail</text>
+  <text x="460" y="370" fill="#F5F7FA" font-size="20" text-anchor="middle">No built-in audit trail</text>
+  <text x="900" y="370" fill="#F5F7FA" font-size="20" text-anchor="middle">Every call logged in CloudTrail</text>
+
+  <!-- Row 4: Billing -->
+  <text x="70" y="460" fill="#F5F7FA" font-size="20" font-weight="700">Billing</text>
+  <text x="460" y="460" fill="#F5F7FA" font-size="20" text-anchor="middle">Separate vendor, new card</text>
+  <text x="900" y="460" fill="#F5F7FA" font-size="20" text-anchor="middle">Inside your existing AWS account</text>
+
+  <!-- source + footer -->
+  <text x="60" y="590" fill="#8FA3B8" font-size="18">Source: Amazon Bedrock IAM and CloudTrail documentation; author's setup notes, Aug 2026</text>
+  <text x="60" y="646" fill="#8FA3B8" font-size="22">Build. Document. Share. Repeat.</text>
+  <text x="1140" y="646" fill="#8FA3B8" font-size="22" text-anchor="end">Build-to-Learn</text>
+</svg>
