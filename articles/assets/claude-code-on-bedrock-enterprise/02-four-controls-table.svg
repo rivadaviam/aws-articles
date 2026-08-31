@@ -9,9 +9,6 @@
   <text x="460" y="130" fill="#8FA3B8" font-size="22" font-weight="700" text-anchor="middle">Direct API</text>
   <text x="900" y="130" fill="#FF9900" font-size="22" font-weight="700" text-anchor="middle">Bedrock</text>
 
-  <!-- Bedrock column highlight -->
-  <rect x="688" y="102" width="424" height="440" fill="none" stroke="#FF9900" stroke-width="3"/>
-
   <!-- Row 1: Data path -->
   <rect x="60" y="150" width="1052" height="86" fill="#2A3B4F"/>
   <text x="70" y="198" fill="#F5F7FA" font-size="20" font-weight="700">Data path</text>
@@ -33,6 +30,9 @@
   <text x="70" y="460" fill="#F5F7FA" font-size="20" font-weight="700">Billing</text>
   <text x="460" y="460" fill="#F5F7FA" font-size="20" text-anchor="middle">Separate vendor, new card</text>
   <text x="900" y="460" fill="#F5F7FA" font-size="20" text-anchor="middle">Inside your existing AWS account</text>
+
+  <!-- Bedrock column highlight (drawn last so it sits in front of the row backgrounds) -->
+  <rect x="688" y="102" width="424" height="440" fill="none" stroke="#FF9900" stroke-width="3"/>
 
   <!-- source + footer -->
   <text x="60" y="590" fill="#8FA3B8" font-size="18">Source: Amazon Bedrock IAM and CloudTrail documentation; author's setup notes, Aug 2026</text>

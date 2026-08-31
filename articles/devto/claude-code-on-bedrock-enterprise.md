@@ -29,7 +29,7 @@ Let me take the questions in the order security usually asks them, because the o
 
 That's the flip. Four no's become four yeses, and none of the yeses required anyone to invent a new control. They required moving the same call through a door your security team already trusts.
 
-![Comparison table: Direct API vs. Bedrock across data path (public internet egress vs. in-region with optional VPC endpoint), access model (API key vs. IAM role), audit trail (none vs. CloudTrail), and billing (separate vendor vs. inside your AWS account)](https://raw.githubusercontent.com/rivadaviam/aws-articles/main/articles/assets/claude-code-on-bedrock-enterprise/02-four-controls-table.png)
+![Comparison table: Direct API vs. Bedrock across data path (public internet egress vs. in-region with optional VPC endpoint), access model (API key vs. IAM role), audit trail (none vs. CloudTrail), and billing (separate vendor vs. inside your AWS account)](https://raw.githubusercontent.com/rivadaviam/aws-articles/main/articles/assets/claude-code-on-bedrock-enterprise/02-four-controls-table.png?v=2)
 
 *The routing choice, not the model, is what unblocks the enterprise.*
 
