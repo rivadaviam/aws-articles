@@ -3,7 +3,7 @@ title: "How Claude Code Went From \"We Can't\" to \"When Do We Start\" (via AWS 
 published: false
 description: "Your security team already blocked Claude Code. The AWS Bedrock path turns four hard no's into approvals they'll actually sign."
 tags: aws, claude, security, devops
-cover_image: ""
+cover_image: "https://raw.githubusercontent.com/rivadaviam/aws-articles/main/articles/assets/claude-code-on-bedrock-enterprise/00-cover.png?v=1"
 canonical_url: ""
 ---
 
