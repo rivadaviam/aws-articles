@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<rect width="1200" height="675" fill="#1E2A38"/>
+<text x="60" y="50" fill="#F5F7FA" font-size="30" font-weight="700">Haiku 4.5 vs Opus 4.6: mean absolute score gap per metric</text>
+<text x="60" y="86" fill="#8FA3B8" font-size="22">Same 10 sessions, scores from 0 to 1. Lower means the two judges agree.</text>
+<text x="450" y="142" fill="#8FA3B8" font-size="22">mean |Haiku - Opus|</text>
+<text x="1140" y="142" fill="#8FA3B8" font-size="22" text-anchor="end">questions 0.25+ apart</text>
+<line x1="450" y1="156" x2="450" y2="540" stroke="#3A4D63" stroke-width="2"/>
+<text x="60" y="196" fill="#F5F7FA" font-size="24" font-weight="700">accuracy</text>
+<text x="60" y="222" fill="#FF9900" font-size="22">vs a reference answer</text>
+<rect x="450" y="178" width="100.0" height="40" fill="#FF9900"/>
+<text x="564.0" y="207" fill="#F5F7FA" font-size="26" font-weight="700">0.06</text>
+<text x="1140" y="207" fill="#F5F7FA" font-size="26" font-weight="700" text-anchor="end">0/10</text>
+<text x="60" y="272" fill="#F5F7FA" font-size="24" font-weight="700">answer_relevance</text>
+<text x="60" y="298" fill="#8FA3B8" font-size="22">open-ended</text>
+<rect x="450" y="254" width="150.0" height="40" fill="#8FA3B8"/>
+<text x="614.0" y="283" fill="#F5F7FA" font-size="26" font-weight="700">0.09</text>
+<text x="1140" y="283" fill="#F5F7FA" font-size="26" font-weight="700" text-anchor="end">1/10</text>
+<text x="60" y="348" fill="#F5F7FA" font-size="24" font-weight="700">hallucination (world context)</text>
+<text x="60" y="374" fill="#8FA3B8" font-size="22">open-ended</text>
+<rect x="450" y="330" width="283.3" height="40" fill="#8FA3B8"/>
+<text x="747.3" y="359" fill="#F5F7FA" font-size="26" font-weight="700">0.17</text>
+<text x="1140" y="359" fill="#F5F7FA" font-size="26" font-weight="700" text-anchor="end">3/10</text>
+<text x="60" y="424" fill="#F5F7FA" font-size="24" font-weight="700">completeness</text>
+<text x="60" y="450" fill="#8FA3B8" font-size="22">open-ended</text>
+<rect x="450" y="406" width="400.0" height="40" fill="#8FA3B8"/>
+<text x="864.0" y="435" fill="#F5F7FA" font-size="26" font-weight="700">0.24</text>
+<text x="1140" y="435" fill="#F5F7FA" font-size="26" font-weight="700" text-anchor="end">5/10</text>
+<text x="60" y="500" fill="#F5F7FA" font-size="24" font-weight="700">hallucination (trace context)</text>
+<text x="60" y="526" fill="#8FA3B8" font-size="22">open-ended</text>
+<rect x="450" y="482" width="466.7" height="40" fill="#8FA3B8"/>
+<text x="930.7" y="511" fill="#F5F7FA" font-size="26" font-weight="700">0.28</text>
+<text x="1140" y="511" fill="#F5F7FA" font-size="26" font-weight="700" text-anchor="end">5/10</text>
+<text x="60" y="622" fill="#8FA3B8" font-size="22">Source: author's lab, Nov 2026. 10 sessions. Haiku 4.5 x3 runs (zero spread), Opus 4.6 x1</text>
+<text x="60" y="660" fill="#8FA3B8" font-size="22">Build. Document. Share. Repeat.</text>
+<text x="1140" y="660" fill="#8FA3B8" font-size="22" text-anchor="end">Build-to-Learn</text>
+</svg>
