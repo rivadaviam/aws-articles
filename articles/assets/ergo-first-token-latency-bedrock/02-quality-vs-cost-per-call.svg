@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <rect width="1200" height="675" fill="#1E2A38"/>
+  <text x="60" y="46" fill="#F5F7FA" font-size="28" font-weight="700">Tied on quality, spread out on cost per call</text>
+  <text x="60" y="80" fill="#8FA3B8" font-size="22">Expert tier, 36 attempts per model. Bars: Wilson 95% intervals.</text>
+  <line x1="140" y1="476.7" x2="1100" y2="476.7" stroke="#3A4D63" stroke-width="2"/>
+  <text x="128" y="484.7" fill="#8FA3B8" font-size="22" text-anchor="end">0.60</text>
+  <line x1="140" y1="390.0" x2="1100" y2="390.0" stroke="#3A4D63" stroke-width="2"/>
+  <text x="128" y="398.0" fill="#8FA3B8" font-size="22" text-anchor="end">0.70</text>
+  <line x1="140" y1="303.3" x2="1100" y2="303.3" stroke="#3A4D63" stroke-width="2"/>
+  <text x="128" y="311.3" fill="#8FA3B8" font-size="22" text-anchor="end">0.80</text>
+  <line x1="140" y1="216.7" x2="1100" y2="216.7" stroke="#3A4D63" stroke-width="2"/>
+  <text x="128" y="224.7" fill="#8FA3B8" font-size="22" text-anchor="end">0.90</text>
+  <line x1="140" y1="130.0" x2="1100" y2="130.0" stroke="#3A4D63" stroke-width="2"/>
+  <text x="128" y="138.0" fill="#8FA3B8" font-size="22" text-anchor="end">1.00</text>
+  <text x="277.1" y="552" fill="#8FA3B8" font-size="22" text-anchor="middle">$0.008</text>
+  <text x="551.4" y="552" fill="#8FA3B8" font-size="22" text-anchor="middle">$0.012</text>
+  <text x="825.7" y="552" fill="#8FA3B8" font-size="22" text-anchor="middle">$0.016</text>
+  <text x="1100.0" y="552" fill="#8FA3B8" font-size="22" text-anchor="middle">$0.020</text>
+  <text x="620" y="586" fill="#F5F7FA" font-size="22" text-anchor="middle">$ per call (list prices as of 2026-12-11)</text>
+  <text x="38" y="325" fill="#F5F7FA" font-size="22" text-anchor="middle" transform="rotate(-90 38 325)">Pass per attempt</text>
+  <line x1="565.1" y1="130.0" x2="565.1" y2="251.3" stroke="#FF9900" stroke-width="4" stroke-opacity="0.6"/>
+  <circle cx="565.1" cy="156.0" r="11" fill="#FF9900"/>
+  <text x="587.1" y="160.0" fill="#F5F7FA" font-size="22" font-weight="700" text-anchor="start">Amazon Ergo-1.0</text>
+  <text x="587.1" y="186.0" fill="#8FA3B8" font-size="22" text-anchor="start">0.97 / $0.0122</text>
+  <line x1="997.1" y1="130.0" x2="997.1" y2="216.7" stroke="#4FC3F7" stroke-width="4" stroke-opacity="0.6"/>
+  <circle cx="997.1" cy="130.0" r="11" fill="#4FC3F7"/>
+  <text x="975.1" y="156.0" fill="#F5F7FA" font-size="22" font-weight="700" text-anchor="end">GPT-6 Astra</text>
+  <text x="975.1" y="182.0" fill="#8FA3B8" font-size="22" text-anchor="end">1.00 / $0.0185</text>
+  <line x1="311.4" y1="130.0" x2="311.4" y2="216.7" stroke="#4FC3F7" stroke-width="4" stroke-opacity="0.6"/>
+  <circle cx="311.4" cy="130.0" r="11" fill="#4FC3F7"/>
+  <text x="333.4" y="156.0" fill="#F5F7FA" font-size="22" font-weight="700" text-anchor="start">GPT-6.2 Astra</text>
+  <text x="333.4" y="182.0" fill="#8FA3B8" font-size="22" text-anchor="start">1.00 / $0.0085</text>
+  <line x1="901.1" y1="251.3" x2="901.1" y2="485.3" stroke="#4FC3F7" stroke-width="4" stroke-opacity="0.6"/>
+  <circle cx="901.1" cy="346.7" r="11" fill="#4FC3F7"/>
+  <text x="923.1" y="350.7" fill="#F5F7FA" font-size="22" font-weight="700" text-anchor="start">Kimi K3.1</text>
+  <text x="923.1" y="376.7" fill="#8FA3B8" font-size="22" text-anchor="start">0.75 / $0.0171</text>
+  <text x="60" y="632" fill="#8FA3B8" font-size="22">Source: my lab, 2026-12-10. Opus 5.5 left out: its price is not verified.</text>
+  <text x="60" y="660" fill="#8FA3B8" font-size="22">Build. Document. Share. Repeat.</text>
+  <text x="1140" y="660" fill="#8FA3B8" font-size="22" text-anchor="end">Build-to-Learn</text>
+</svg>

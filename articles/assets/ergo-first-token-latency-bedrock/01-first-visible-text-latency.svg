@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <rect width="1200" height="675" fill="#1E2A38"/>
+  <text x="60" y="46" fill="#F5F7FA" font-size="30" font-weight="700">Time to first visible text, expert prompts</text>
+  <text x="60" y="80" fill="#8FA3B8" font-size="22">Ergo: 4.80 s median, 27.1 s at p95. The other four stay under 12 s at p95.</text>
+  <rect x="800" y="26" width="22" height="22" fill="#4FC3F7"/>
+  <text x="830" y="44" fill="#F5F7FA" font-size="22">p50</text>
+  <rect x="900" y="26" width="22" height="22" fill="#4FC3F7" fill-opacity="0.45"/>
+  <text x="930" y="44" fill="#F5F7FA" font-size="22">p95</text>
+  <line x1="300.0" y1="118" x2="300.0" y2="540" stroke="#3A4D63" stroke-width="2"/>
+  <text x="300.0" y="570" fill="#8FA3B8" font-size="22" text-anchor="middle">0 s</text>
+  <line x1="553.3" y1="118" x2="553.3" y2="540" stroke="#3A4D63" stroke-width="2"/>
+  <text x="553.3" y="570" fill="#8FA3B8" font-size="22" text-anchor="middle">10 s</text>
+  <line x1="806.7" y1="118" x2="806.7" y2="540" stroke="#3A4D63" stroke-width="2"/>
+  <text x="806.7" y="570" fill="#8FA3B8" font-size="22" text-anchor="middle">20 s</text>
+  <line x1="1060.0" y1="118" x2="1060.0" y2="540" stroke="#3A4D63" stroke-width="2"/>
+  <text x="1060.0" y="570" fill="#8FA3B8" font-size="22" text-anchor="middle">30 s</text>
+  <text x="60" y="159" fill="#F5F7FA" font-size="22" font-weight="700">Amazon Ergo-1.0</text>
+  <rect x="300" y="126" width="121.6" height="30" fill="#FF9900"/>
+  <text x="431.6" y="149" fill="#F5F7FA" font-size="22" font-weight="700">4.80 s</text>
+  <rect x="300" y="160" width="686.5" height="30" fill="#FF9900" fill-opacity="0.45"/>
+  <text x="996.5" y="183" fill="#F5F7FA" font-size="22" font-weight="700">27.1 s</text>
+  <text x="60" y="239" fill="#F5F7FA" font-size="22" font-weight="700">Claude Opus 5.5</text>
+  <rect x="300" y="206" width="132.5" height="30" fill="#4FC3F7"/>
+  <text x="442.5" y="229" fill="#F5F7FA" font-size="22" font-weight="700">5.23 s</text>
+  <rect x="300" y="240" width="301.5" height="30" fill="#4FC3F7" fill-opacity="0.45"/>
+  <text x="611.5" y="263" fill="#F5F7FA" font-size="22" font-weight="700">11.9 s</text>
+  <text x="60" y="319" fill="#F5F7FA" font-size="22" font-weight="700">GPT-6 Astra</text>
+  <rect x="300" y="286" width="58.0" height="30" fill="#4FC3F7"/>
+  <text x="368.0" y="309" fill="#F5F7FA" font-size="22" font-weight="700">2.29 s</text>
+  <rect x="300" y="320" width="177.3" height="30" fill="#4FC3F7" fill-opacity="0.45"/>
+  <text x="487.3" y="343" fill="#F5F7FA" font-size="22" font-weight="700">7.0 s</text>
+  <text x="60" y="399" fill="#F5F7FA" font-size="22" font-weight="700">Kimi K3.1</text>
+  <rect x="300" y="366" width="61.1" height="30" fill="#4FC3F7"/>
+  <text x="371.1" y="389" fill="#F5F7FA" font-size="22" font-weight="700">2.41 s</text>
+  <rect x="300" y="400" width="159.6" height="30" fill="#4FC3F7" fill-opacity="0.45"/>
+  <text x="469.6" y="423" fill="#F5F7FA" font-size="22" font-weight="700">6.3 s</text>
+  <text x="60" y="479" fill="#F5F7FA" font-size="22" font-weight="700">GPT-6.2 Astra</text>
+  <rect x="300" y="446" width="34.7" height="30" fill="#4FC3F7"/>
+  <text x="344.7" y="469" fill="#F5F7FA" font-size="22" font-weight="700">1.37 s</text>
+  <rect x="300" y="480" width="88.7" height="30" fill="#4FC3F7" fill-opacity="0.45"/>
+  <text x="398.7" y="503" fill="#F5F7FA" font-size="22" font-weight="700">3.5 s</text>
+  <text x="60" y="632" fill="#8FA3B8" font-size="22">Source: my lab, 36 calls per model, 2026-12-10. Client-side timing, includes network.</text>
+  <text x="60" y="660" fill="#8FA3B8" font-size="22">Build. Document. Share. Repeat.</text>
+  <text x="1140" y="660" fill="#8FA3B8" font-size="22" text-anchor="end">Build-to-Learn</text>
+</svg>
