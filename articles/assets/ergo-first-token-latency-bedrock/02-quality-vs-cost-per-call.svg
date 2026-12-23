@@ -20,21 +20,25 @@
   <text x="38" y="325" fill="#F5F7FA" font-size="22" text-anchor="middle" transform="rotate(-90 38 325)">Pass per attempt</text>
   <line x1="565.1" y1="130.0" x2="565.1" y2="251.3" stroke="#FF9900" stroke-width="4" stroke-opacity="0.6"/>
   <circle cx="565.1" cy="156.0" r="11" fill="#FF9900"/>
-  <text x="587.1" y="160.0" fill="#F5F7FA" font-size="22" font-weight="700" text-anchor="start">Amazon Ergo-1.0</text>
-  <text x="587.1" y="186.0" fill="#8FA3B8" font-size="22" text-anchor="start">0.97 / $0.0122</text>
+  <text x="565.1" y="334.0" fill="#F5F7FA" font-size="22" font-weight="700" text-anchor="middle">Amazon Ergo-1.0</text>
+  <text x="565.1" y="360.0" fill="#8FA3B8" font-size="22" text-anchor="middle">0.97 / $0.0122</text>
   <line x1="997.1" y1="130.0" x2="997.1" y2="216.7" stroke="#4FC3F7" stroke-width="4" stroke-opacity="0.6"/>
   <circle cx="997.1" cy="130.0" r="11" fill="#4FC3F7"/>
-  <text x="975.1" y="156.0" fill="#F5F7FA" font-size="22" font-weight="700" text-anchor="end">GPT-6 Astra</text>
-  <text x="975.1" y="182.0" fill="#8FA3B8" font-size="22" text-anchor="end">1.00 / $0.0185</text>
+  <text x="997.1" y="246.0" fill="#F5F7FA" font-size="22" font-weight="700" text-anchor="middle">GPT-6 Astra</text>
+  <text x="997.1" y="272.0" fill="#8FA3B8" font-size="22" text-anchor="middle">1.00 / $0.0185</text>
   <line x1="311.4" y1="130.0" x2="311.4" y2="216.7" stroke="#4FC3F7" stroke-width="4" stroke-opacity="0.6"/>
   <circle cx="311.4" cy="130.0" r="11" fill="#4FC3F7"/>
   <text x="333.4" y="156.0" fill="#F5F7FA" font-size="22" font-weight="700" text-anchor="start">GPT-6.2 Astra</text>
   <text x="333.4" y="182.0" fill="#8FA3B8" font-size="22" text-anchor="start">1.00 / $0.0085</text>
+  <line x1="764.0" y1="130.0" x2="764.0" y2="216.7" stroke="#4FC3F7" stroke-width="4" stroke-opacity="0.6"/>
+  <circle cx="764.0" cy="130.0" r="11" fill="#4FC3F7"/>
+  <text x="786.0" y="160.0" fill="#F5F7FA" font-size="22" font-weight="700" text-anchor="start">Claude Opus 5.5</text>
+  <text x="786.0" y="186.0" fill="#8FA3B8" font-size="22" text-anchor="start">1.00 / $0.0151</text>
   <line x1="901.1" y1="251.3" x2="901.1" y2="485.3" stroke="#4FC3F7" stroke-width="4" stroke-opacity="0.6"/>
   <circle cx="901.1" cy="346.7" r="11" fill="#4FC3F7"/>
   <text x="923.1" y="350.7" fill="#F5F7FA" font-size="22" font-weight="700" text-anchor="start">Kimi K3.1</text>
   <text x="923.1" y="376.7" fill="#8FA3B8" font-size="22" text-anchor="start">0.75 / $0.0171</text>
-  <text x="60" y="632" fill="#8FA3B8" font-size="22">Source: my lab, 2026-12-10. Opus 5.5 left out: its price is not verified.</text>
+  <text x="60" y="632" fill="#8FA3B8" font-size="22">Source: my lab, 2026-12-10. Opus 5.5 at the $4.40 / $22.00 billed in my account.</text>
   <text x="60" y="660" fill="#8FA3B8" font-size="22">Build. Document. Share. Repeat.</text>
   <text x="1140" y="660" fill="#8FA3B8" font-size="22" text-anchor="end">Build-to-Learn</text>
 </svg>

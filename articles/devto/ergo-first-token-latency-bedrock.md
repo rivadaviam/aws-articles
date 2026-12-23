@@ -106,17 +106,17 @@ An AWS Machine Learning blog post on [cost per task](https://aws.amazon.com/blog
 | GPT-6 Astra | $11.00 / $55.00 | $0.0185 | $0.0185 |
 | GPT-6.2 Astra | $8.80 / $44.00 | $0.0085 | $0.0132 |
 | Kimi K3.1 | $4.40 / $22.00 | $0.0171 | $0.0095 |
-| Claude Opus 5.5 | not shown (price not yet verified) | not shown | not shown |
+| Claude Opus 5.5 | $4.40 / $22.00, billed in my account via AWS Marketplace (the model card gives no price) | $0.0151 | $0.0116 |
 
-<!-- VERIFY: all prices as of 2026-12-11 from the model cards; recheck on publish day. Opus 5.5 is billed via AWS Marketplace and its card gives no price; leave the row blank until closed against the bill or the Bedrock pricing page. -->
+<!-- VERIFY: recheck prices on publish day. Opus 5.5 rate verified against the Cost Explorer bill 2026-12-11 (billed rate, not a list price). -->
 
 Ergo's per-token price is the lowest on the sheet. On expert prompts it still costs more per call than GPT-6.2 Astra, because its median answer bills 1,714 output tokens against Astra 6.2's 86, and reasoning tokens bill as output. On hard prompts Ergo thinks much less (386 reasoning tokens at the median) and becomes the cheapest per call in the table at $0.0045.
 
 So the same model is the cheapest option on one tier and not on the other. The price sheet can't tell you which tier your workload looks like. Your own token counts can.
 
-![Scatter plot of expert pass rate per attempt against dollars per call, with Wilson 95% interval bars. GPT-6.2 Astra 1.00 at $0.0085, Amazon Ergo-1.0 0.97 at $0.0122, GPT-6 Astra 1.00 at $0.0185, Kimi K3.1 0.75 at $0.0171.](https://raw.githubusercontent.com/rivadaviam/aws-articles/main/articles/assets/ergo-first-token-latency-bedrock/02-quality-vs-cost-per-call.png)
+![Scatter plot of expert pass rate per attempt against dollars per call, with Wilson 95% interval bars. GPT-6.2 Astra 1.00 at $0.0085, Amazon Ergo-1.0 0.97 at $0.0122, Claude Opus 5.5 1.00 at $0.0151, GPT-6 Astra 1.00 at $0.0185, Kimi K3.1 0.75 at $0.0171.](https://raw.githubusercontent.com/rivadaviam/aws-articles/main/articles/assets/ergo-first-token-latency-bedrock/02-quality-vs-cost-per-call.png)
 
-*Ergo and both Astras tie on pass rate while their cost per call runs from $0.0085 to $0.0185. Kimi K3.1 is the one that separates on quality. Opus 5.5 is left out until its price is verified.*
+*Ergo and both Astras tie on pass rate while their cost per call runs from $0.0085 to $0.0185. Kimi K3.1 is the one that separates on quality. Opus 5.5 sits in the middle at $0.0151, using the rate my account was billed.*
 
 ## What the docs don't tell you about 8,192 tokens
 
@@ -200,14 +200,14 @@ The Ergo card also lists "Summarized reasoning" as a supported feature. I did no
 
 This is a small experiment. Expert has 12 cases and hard has 25, and hard is at the ceiling for every model. The easy tier was only piloted on four models and isn't in these numbers.
 
-Effort `low` is a shared label, not a comparable effort level. Ergo, both Astras and Kimi received `reasoning_effort`, while Opus 5.5 got adaptive thinking with `output_config.effort`. Each model ran with default sampling. Latency is client-side from one region, and tok/s is a lower bound. Prices are US cross-region prices as of 2026-12-11, and Bedrock prices move, so check them on the day you read this.
+Effort `low` is a shared label, not a comparable effort level. Ergo, both Astras and Kimi received `reasoning_effort`, while Opus 5.5 got adaptive thinking with `output_config.effort`. Each model ran with default sampling. Latency is client-side from one region, and tok/s is a lower bound. Prices are US cross-region prices as of 2026-12-11, except Opus 5.5, which is the rate my account was billed through AWS Marketplace. Bedrock prices move, so check them on the day you read this. The cost per call is billed tokens times price with no cache discounts. On the 2026-12-10 bill, the models with implicit caching (both Astras and Kimi) came in 17% to 31% below that computation, while Opus 5.5 and Ergo landed within about 3%. The cost rankings hold and the gaps get smaller.
 
 ## What the data says
 
 | Situation | What the numbers show |
 |---|---|
-| Someone is watching the screen, expert-style prompts | GPT-6.2 Astra tied on quality, had the lowest first-text p50 and p95 (1.37 / 3.5 s) and the lowest cost per call on expert among verified prices ($0.0085) |
-| Background job, hard-style prompts, nobody waiting | Ergo tied on quality and had the lowest cost per call on hard among verified prices ($0.0045), and the wait for the first word matters less here |
+| Someone is watching the screen, expert-style prompts | GPT-6.2 Astra tied on quality, had the lowest first-text p50 and p95 (1.37 / 3.5 s) and the lowest cost per call on expert of the five models ($0.0085) |
+| Background job, hard-style prompts, nobody waiting | Ergo tied on quality and had the lowest cost per call on hard of the five models ($0.0045), and the wait for the first word matters less here |
 | Any long output from Ergo | A 32,768 token budget completed 120/120 lines in 9 of 9 runs at `low` and 9 of 9 at `medium`, where 8,192 returned zero visible text on a 120-tip request |
 
 Evaluating a model is not trivial, and neither is choosing the best one for a task. What a model does depends on the effort label, the token budget, the region, the sampling defaults, the difficulty of the prompts, whether the cache hits, and more. The token budget, the prompt tier and the cache each changed a result in this article, and I never varied the rest (one region, default sampling), so they are open questions. A result only means something against a baseline you fixed before you looked.
