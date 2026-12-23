@@ -19,7 +19,7 @@ The Ergo model card on Bedrock says the model delivers "over 400 output tokens p
 
 This picks up where my [UAEF article](https://dev.to/rivadaviam/i-replayed-10-agentcore-sessions-through-awss-new-uaef-to-see-what-my-evaluator-missed-38j4) left off. Same evaluation framework, now pointed at a model comparison instead of my own agent.
 
-Five models, all on Bedrock through US cross-region inference profiles, called from us-east-2 in my AWS account: Amazon Ergo-1.0, Claude Opus 5.5, GPT-6 Astra, GPT-6.2 Astra and Kimi K3.1. One request at a time, model order shuffled per case, a 2-second pause between calls, no retries. Every model got 32,768 max tokens and effort `low`. I sent no temperature and no seed, so each model ran with its default sampling.
+Five models, all on Bedrock through US cross-region inference profiles, called from us-east-2 in my AWS account: Amazon Ergo-1.0, Claude Opus 5.5, GPT-6 Astra, GPT-6.2 Astra and Kimi K3.1 (the Pro Highspeed variant, `us.moonshotai.kimi-k3.1`). One request at a time, model order shuffled per case, a 2-second pause between calls, no retries. Every model got 32,768 max tokens and effort `low`. I sent no temperature and no seed, so each model ran with its default sampling.
 
 The dataset has 70 cases, but the numbers in this article cover two tiers only: 25 hard cases and 12 expert cases, three reps each. That's 375 calls on hard and 180 on expert, with zero transport errors on either.
 
@@ -35,7 +35,7 @@ So the notes said: "Ergo really got it wrong."
 
 Then I reran those two cases, three times at `low` and three times at `medium`. hnum1 passed 3/3 at both levels. xsch2 passed 2/3 at `low` (the failing run claimed a makespan of 33) and 3/3 at `medium`. What looked like a fixed weakness was sampling noise. Those 12 retries are not in any rate in this article, because I chose those cases precisely because they had failed, and counting them would be selection bias.
 
-The second wrong turn was about money. After the single pass, the summary said Ergo was "3-4x cheaper" than the others. After three reps it isn't even cheaper than GPT-6.2 Astra on expert prompts: $0.438 against $0.305 for the same 36 calls, at US cross-region prices as of 2026-12-11. It's also slower than both Astra models.
+The second wrong turn was about money. After the single pass, the summary said Ergo was "3-4x cheaper" than the others. After three reps it isn't even cheaper than GPT-6.2 Astra on expert prompts: $0.438 against $0.305 for the same 36 calls, at US cross-region prices as of 2026-12-22. It's also slower than both Astra models.
 
 Both mistakes came from the same place: one sample per case, read as a verdict. So before the real run I wrote the rules down.
 
@@ -100,15 +100,13 @@ A warning about the tok/s column. My number is billed output tokens (reasoning i
 
 An AWS Machine Learning blog post on [cost per task](https://aws.amazon.com/blogs/machine-learning/optimizing-cost-per-task-and-proving-agent-roi-on-amazon-bedrock/) puts it plainly: "The lower-priced model might not be the cheaper one to run", because a cheaper model may "burn thousands of reasoning tokens before answering". My expert tier is a small, real instance of that sentence.
 
-| Model | US CRIS price in / out per 1M tokens (as of 2026-12-11) | $ per call, expert | $ per call, hard |
+| Model | US CRIS price in / out per 1M tokens (as of 2026-12-22) | $ per call, expert | $ per call, hard |
 |---|---|---|---|
 | Amazon Ergo-1.0 | $1.10 / $3.30 | $0.0122 | $0.0045 |
 | GPT-6 Astra | $11.00 / $55.00 | $0.0185 | $0.0185 |
 | GPT-6.2 Astra | $8.80 / $44.00 | $0.0085 | $0.0132 |
 | Kimi K3.1 | $4.40 / $22.00 | $0.0171 | $0.0095 |
 | Claude Opus 5.5 | $4.40 / $22.00, billed in my account via AWS Marketplace (the model card gives no price) | $0.0151 | $0.0116 |
-
-<!-- VERIFY: recheck prices on publish day. Opus 5.5 rate verified against the Cost Explorer bill 2026-12-11 (billed rate, not a list price). -->
 
 Ergo's per-token price is the lowest on the sheet. On expert prompts it still costs more per call than GPT-6.2 Astra, because its median answer bills 1,714 output tokens against Astra 6.2's 86, and reasoning tokens bill as output. On hard prompts Ergo thinks much less (386 reasoning tokens at the median) and becomes the cheapest per call in the table at $0.0045.
 
@@ -200,7 +198,7 @@ The Ergo card also lists "Summarized reasoning" as a supported feature. I did no
 
 This is a small experiment. Expert has 12 cases and hard has 25, and hard is at the ceiling for every model. The easy tier was only piloted on four models and isn't in these numbers.
 
-Effort `low` is a shared label, not a comparable effort level. Ergo, both Astras and Kimi received `reasoning_effort`, while Opus 5.5 got adaptive thinking with `output_config.effort`. Each model ran with default sampling. Latency is client-side from one region, and tok/s is a lower bound. Prices are US cross-region prices as of 2026-12-11, except Opus 5.5, which is the rate my account was billed through AWS Marketplace. Bedrock prices move, so check them on the day you read this. The cost per call is billed tokens times price with no cache discounts. On the 2026-12-10 bill, the models with implicit caching (both Astras and Kimi) came in 17% to 31% below that computation, while Opus 5.5 and Ergo landed within about 3%. The cost rankings hold and the gaps get smaller.
+Effort `low` is a shared label, not a comparable effort level. Ergo, both Astras and Kimi received `reasoning_effort`, while Opus 5.5 got adaptive thinking with `output_config.effort`. Each model ran with default sampling. Latency is client-side from one region, and tok/s is a lower bound. Prices are US cross-region prices as of 2026-12-22, except Opus 5.5, which is the rate my account was billed through AWS Marketplace. Bedrock prices move, so check them on the day you read this. The cost per call is billed tokens times price with no cache discounts. On the 2026-12-10 bill, the models with implicit caching (both Astras and Kimi) came in 17% to 31% below that computation, while Opus 5.5 and Ergo landed within about 3%. The cost rankings hold and the gaps get smaller.
 
 ## What the data says
 
@@ -218,6 +216,6 @@ So before you trust a ranking, mine included, ask what it was measured against. 
 
 That's the Build-to-Learn loop for me: I build the lab, write down the wrong turns, and the write-up is what tells me which conclusions survive.
 
-If you run a reasoning model behind a chat UI, tell me in the comments what your p95 to first visible text looks like. If you have a few minutes, pull `TimeToFirstToken` from CloudWatch for one of your Bedrock models and compare it with a client-side timestamp. I'd love to know whether the two agree. And if you want the harness itself, say so. The lab code isn't public yet, and I'm deciding whether to clean it up into a repo you can run. <!-- VERIFY: open decision, public repo for labs/ergo-latency-quality -->
+If you run a reasoning model behind a chat UI, tell me in the comments what your p95 to first visible text looks like. If you have a few minutes, pull `TimeToFirstToken` from CloudWatch for one of your Bedrock models and compare it with a client-side timestamp. I'd love to know whether the two agree. And if you want the harness itself, say so. The lab code isn't public yet, and I'm deciding whether to clean it up into a repo you can run.
 
 Build. Document. Share. Repeat.

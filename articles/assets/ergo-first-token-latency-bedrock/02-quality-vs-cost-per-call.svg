@@ -16,7 +16,7 @@
   <text x="551.4" y="552" fill="#8FA3B8" font-size="22" text-anchor="middle">$0.012</text>
   <text x="825.7" y="552" fill="#8FA3B8" font-size="22" text-anchor="middle">$0.016</text>
   <text x="1100.0" y="552" fill="#8FA3B8" font-size="22" text-anchor="middle">$0.020</text>
-  <text x="620" y="586" fill="#F5F7FA" font-size="22" text-anchor="middle">$ per call (list prices as of 2026-12-11)</text>
+  <text x="620" y="586" fill="#F5F7FA" font-size="22" text-anchor="middle">$ per call (list prices as of 2026-12-22)</text>
   <text x="38" y="325" fill="#F5F7FA" font-size="22" text-anchor="middle" transform="rotate(-90 38 325)">Pass per attempt</text>
   <line x1="565.1" y1="130.0" x2="565.1" y2="251.3" stroke="#FF9900" stroke-width="4" stroke-opacity="0.6"/>
   <circle cx="565.1" cy="156.0" r="11" fill="#FF9900"/>
