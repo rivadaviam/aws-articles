@@ -15,6 +15,8 @@ The detail that sent me back to the raw logs was smaller. Ergo's first stream ev
 
 The Ergo model card on Bedrock says the model delivers "over 400 output tokens per second". Nothing in my data contradicts that. But someone staring at a chat window doesn't experience tokens per second. They experience the seconds until something appears, and 400 output tokens per second is not the same as a fast answer.
 
+That tells you where to use Ergo. On quality it kept up with models that list for several times its per-token price, and it is one of two open-weight models in this comparison (Kimi K3.1 is the other).
+
 ## The setup
 
 This picks up where my [UAEF article](https://dev.to/rivadaviam/i-replayed-10-agentcore-sessions-through-awss-new-uaef-to-see-what-my-evaluator-missed-38j4) left off. Same evaluation framework, now pointed at a model comparison instead of my own agent.
@@ -205,12 +207,15 @@ Effort `low` is a shared label, not a comparable effort level. Ergo, both Astras
 | Situation | What the numbers show |
 |---|---|
 | Someone is watching the screen, expert-style prompts | GPT-6.2 Astra tied on quality, had the lowest first-text p50 and p95 (1.37 / 3.5 s) and the lowest cost per call on expert of the five models ($0.0085) |
-| Background job, hard-style prompts, nobody waiting | Ergo tied on quality and had the lowest cost per call on hard of the five models ($0.0045), and the wait for the first word matters less here |
+| Background job, hard-style prompts, nobody waiting | Ergo tied on quality and had the lowest cost per call on hard of the five models ($0.0045), and the wait for the first word matters less here. This is where its price per token pays off |
+| You want weights you can download, host or tune | Ergo's model card says the weights are open, with 1.1 trillion total parameters and 55 billion active per token, and Kimi K3.1 is open-weight too. I ran both only through Bedrock, so I have no numbers on self-hosting speed or cost |
 | Any long output from Ergo | A 32,768 token budget completed 120/120 lines in 9 of 9 runs at `low` and 9 of 9 at `medium`, where 8,192 returned zero visible text on a 120-tip request |
 
 Evaluating a model is not trivial, and neither is choosing the best one for a task. What a model does depends on the effort label, the token budget, the region, the sampling defaults, the difficulty of the prompts, whether the cache hits, and more. The token budget, the prompt tier and the cache each changed a result in this article, and I never varied the rest (one region, default sampling), so they are open questions. A result only means something against a baseline you fixed before you looked.
 
 Mine had three parts. I wrote down in advance when two models count as different (Wilson 95% intervals that don't overlap). Every model got the same cases and three reps each. And I measured time to first visible text, because tokens per second says little when a person is waiting. Without that baseline I would have kept two conclusions that were noise: that Ergo fails on `hnum1` and `xsch2`, and that it is "3-4x cheaper".
+
+None of this makes Ergo a weak model. On expert prompts it tied on quality with models that list for several times its per-token price, and on hard prompts it was the cheapest of the five. Its wait for the first word is the price of thinking before it speaks, and that price only shows when a person is watching the screen. Two of the five models here ship open weights, and I expect that to become more common. Open weights add options a hosted-only model doesn't give you, like running the model on your own hardware or tuning it on your own data, and I didn't test any of that. Each model in this comparison has a task where it is the right pick, and the work is matching the task to the model.
 
 So before you trust a ranking, mine included, ask what it was measured against. Then rerun it on your prompts, your region and your latency budget. Read the table above as a hypothesis to test on your own workload.
 
